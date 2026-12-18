@@ -715,38 +715,31 @@ function renderJobDetail(jobId) {
 renderDashboard();
 console.log("L2 Function Test");
 console.log("sdk check", typeof ZOHO, typeof ZOHO?.embeddedApp);
-document.addEventListener("DOMContentLoaded", function() {
-
+(function() {
+ 
+    console.log("L2 EVENT STARTED");
+ 
     ZOHO.embeddedApp.init().then(function() {
+ 
         console.log("INIT SUCCESS");
-        console.log("Zoho SDK Initialized");
  
         const requestData = {
-
             fnName: "get_L2_pending_jobs"
-
         };
  
         ZOHO.People.API.invokeStandaloneFunction(requestData)
-
-        .then(function(response) {
-
-            console.log("L2 Records:", response);
-
-        })
-
-        .catch(function(error) {
-
-            console.error("Function Error:", error);
-
-        });
+            .then(function(response) {
+                console.log("L2 Records:", response);
+            })
+            .catch(function(error) {
+                console.error("Function Error:", error);
+            });
  
     }).catch(function(error) {
-
         console.error("SDK Initialization Error:", error);
-
     });
-
-});
+ 
+})();
+ 
  
  

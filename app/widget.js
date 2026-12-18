@@ -720,6 +720,11 @@ console.log("sdk check", typeof ZOHO, typeof ZOHO?.embeddedApp);
     console.log("L2 EVENT STARTED");
     var initResult = ZOHO.embeddedApp.init();
     console.log("Init Return", initResult);
+    initResult.then(function() {
+        console.log("Init Resolved");
+    }).catch(function(error) {
+        console.error("Init Rejected", error);
+    });
     // ZOHO.embeddedApp.init().then(function() {
 
     

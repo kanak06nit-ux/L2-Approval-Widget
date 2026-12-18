@@ -713,6 +713,7 @@ function renderJobDetail(jobId) {
 
 renderDashboard();
 console.log("L2 Function Test");
+console.log("zoho sdk ready", typeOf ZOHO);
 ZOHO.People.API.invokeStandaloneFunction({
 
     name: "get_pending_l2_jobs"

@@ -1,6 +1,7 @@
 
 console.log("L2 Approval Widget Loaded");
-console.log("Zoho SDK:", typeof ZOHO !== "undefined" ? ZOHO : "Not available");
+// console.log("Zoho SDK:", typeof ZOHO !== "undefined" ? ZOHO : "Not available");
+console.log("zoho sdk ready", typeOf ZOHO);
 
 // ------------------------------------
 // SAMPLE JOB DATA

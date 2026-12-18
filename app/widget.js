@@ -1,7 +1,7 @@
 
 console.log("L2 Approval Widget Loaded");
-// console.log("Zoho SDK:", typeof ZOHO !== "undefined" ? ZOHO : "Not available");
-console.log("zoho sdk ready", typeOf ZOHO);
+console.log("Zoho SDK:", typeof ZOHO !== "undefined" ? ZOHO : "Not available");
+// console.log("zoho sdk ready", typeOf ZOHO);
 
 // ------------------------------------
 // SAMPLE JOB DATA
@@ -714,7 +714,7 @@ function renderJobDetail(jobId) {
 
 renderDashboard();
 console.log("L2 Function Test");
-console.log("zoho sdk ready", typeOf ZOHO);
+// console.log("zoho sdk ready", typeOf ZOHO);
 ZOHO.People.API.invokeStandaloneFunction({
 
     name: "get_pending_l2_jobs"

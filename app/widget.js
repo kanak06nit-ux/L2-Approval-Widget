@@ -718,7 +718,7 @@ console.log("sdk check", typeof ZOHO, typeof ZOHO?.embeddedApp);
 document.addEventListener("DOMContentLoaded", function() {
 
     ZOHO.embeddedApp.init().then(function() {
-
+        console.log("INIT SUCCESS");
         console.log("Zoho SDK Initialized");
  
         const requestData = {

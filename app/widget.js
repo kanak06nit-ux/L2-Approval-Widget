@@ -714,7 +714,7 @@ function renderJobDetail(jobId) {
 
 renderDashboard();
 console.log("L2 Function Test");
-window.addEventListener("load", function() {
+document.addEventListener("DOMContentLoaded", function() {
 
     ZOHO.embeddedApp.init().then(function() {
 

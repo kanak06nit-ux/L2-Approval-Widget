@@ -714,6 +714,7 @@ function renderJobDetail(jobId) {
 
 renderDashboard();
 console.log("L2 Function Test");
+console.log("sdk check", typeOf ZOHO, typeOf ZOHO?.embeddedApp);
 document.addEventListener("DOMContentLoaded", function() {
 
     ZOHO.embeddedApp.init().then(function() {

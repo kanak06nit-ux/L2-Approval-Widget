@@ -718,26 +718,28 @@ console.log("sdk check", typeof ZOHO, typeof ZOHO?.embeddedApp);
 (function() {
  
     console.log("L2 EVENT STARTED");
+    var initResult = ZOHO.embeddedApp.init();
+    console.log("Init Return", initResult);
+    // ZOHO.embeddedApp.init().then(function() {
+
+    
+        // console.log("INIT SUCCESS");
  
-    ZOHO.embeddedApp.init().then(function() {
+        // const requestData = {
+        //     fnName: "get_L2_pending_jobs"
+        // };
  
-        console.log("INIT SUCCESS");
+        // ZOHO.People.API.invokeStandaloneFunction(requestData)
+        //     .then(function(response) {
+        //         console.log("L2 Records:", response);
+        //     })
+        //     .catch(function(error) {
+        //         console.error("Function Error:", error);
+        //     });
  
-        const requestData = {
-            fnName: "get_L2_pending_jobs"
-        };
- 
-        ZOHO.People.API.invokeStandaloneFunction(requestData)
-            .then(function(response) {
-                console.log("L2 Records:", response);
-            })
-            .catch(function(error) {
-                console.error("Function Error:", error);
-            });
- 
-    }).catch(function(error) {
-        console.error("SDK Initialization Error:", error);
-    });
+    // }).catch(function(error) {
+    //     console.error("SDK Initialization Error:", error);
+    // });
  
 })();
  

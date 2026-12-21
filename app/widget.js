@@ -725,7 +725,8 @@ console.log("L2 Function Test");
 console.log("sdk check", typeof ZOHO, typeof ZOHO?.embeddedApp);
  
 if (typeof ZOHO !== "undefined" && ZOHO.embeddedApp) {
-console.log("Calling ZOHO.embeddedApp.init()..."); const initTimeout = setTimeout(() => {     console.warn("init() is STILL pending after 5 seconds — handshake blocked by parent frame."); }, 5000);
+// console.log("Calling ZOHO.embeddedApp.init()..."); const initTimeout = setTimeout(() => {     console.warn("init() is STILL pending after 5 seconds — handshake blocked by parent frame."); }, 5000);
+   console.log("Before INIT: " , window.location.href);
     ZOHO.embeddedApp.init()
 
         .then(function () {

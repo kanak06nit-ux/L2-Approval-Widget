@@ -10,6 +10,7 @@ console.log("Zoho SDK:", typeof ZOHO !== "undefined" ? ZOHO : "Not available");
 const jobs = [
     {
         employee: "Tariq Mansoor",
+    
         jobId: "JOB-101A",
         project: "PRJ-86",
         projectName: "Yas Pearl",
@@ -733,7 +734,7 @@ if (typeof ZOHO !== "undefined" && ZOHO.embeddedApp) {
  
             return ZOHO.People.API.invokeStandaloneFunction({
 
-                fnName: "get_L2_pending_jobs"
+                fnName: "get_pending_l2_jobs"
 
             });
 

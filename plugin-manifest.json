@@ -3,7 +3,7 @@
     "en"
   ],
   "service": "PEOPLE",
-  "whiteListedDomains": [],
+  "whiteListedDomains": ["https://l2-approval-widget.vercel.app"],
   "modules": {
     "widgets": [
       {

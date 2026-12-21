@@ -661,6 +661,7 @@ function renderJobDetail(jobId) {
                 <p id="noteError" class="note-error">
                     Please enter a manager note before sending back.
 </p>
+<div class="decision-actions"><button class="approve-button" id="approveBtn" type="button">Approve</button><button class="send-back-button" id="sendBackBtn" type="button">Send Back</button></div>
  
 
 
@@ -711,42 +712,118 @@ function renderJobDetail(jobId) {
 // ------------------------------------
 // INITIAL LOAD
 // ------------------------------------
+// ------------------------------------// INITIAL LOAD// ------------------------------------
+// 1. Default to June 2026 for demo data (or remove this line once live API works)
+
+selectedMonth = "2026-06";
 
 renderDashboard();
-console.log("L2 Function Test");
-console.log("sdk check", typeof ZOHO, typeof ZOHO?.embeddedApp);
-// (function() {
  
-//     console.log("L2 EVENT STARTED");
-//     var initResult = ZOHO.embeddedApp.init();
-//     console.log("Init Return", initResult);
-//     initResult.then(function() {
-//         console.log("Init Resolved");
-//     }).catch(function(error) {
-//         console.error("Init Rejected", error);
-//     });
-    ZOHO.embeddedApp.init().then(function() {
+console.log("L2 Function Test");
+
+console.log("sdk check", typeof ZOHO, typeof ZOHO?.embeddedApp);
+ 
+if (typeof ZOHO !== "undefined" && ZOHO.embeddedApp) {
+
+    ZOHO.embeddedApp.init()
+
+        .then(function () {
+
+            console.log("INIT SUCCESS");
+ 
+            return ZOHO.People.API.invokeStandaloneFunction({
+
+                fnName: "get_L2_pending_jobs"
+
+            });
+
+        })
+
+        .then(function (response) {
+
+            console.log("Raw L2 Response:", response);
+ 
+            // Handle stringified JSON or nested Zoho response wrappers
+
+            let parsed = response;
+
+            if (typeof response === "string") {
+
+                parsed = JSON.parse(response);
+
+            } else if (response && typeof response.result === "string") {
+
+                parsed = JSON.parse(response.result);
+
+            }
+ 
+            const records = Array.isArray(parsed)
+
+                ? parsed
+
+                : (parsed?.data || parsed?.response?.result || parsed?.records || []);
+ 
+            console.log("Parsed L2 Records:", records);
+ 
+            if (records.length) {
+
+                jobs.length = 0;           // clear sample data
+
+                jobs.push(...records);     // load live records
+
+                renderDashboard();         // re-render UI with live data
+
+            }
+
+        })
+
+        .catch(function (error) {
+
+            console.error("Init or Function Error:", error);
+
+        });
+
+} else {
+
+    console.warn("ZOHO SDK not found — running with sample data only.");
+
+}
+ 
+// renderDashboard();
+// console.log("L2 Function Test");
+// console.log("sdk check", typeof ZOHO, typeof ZOHO?.embeddedApp);
+// // (function() {
+ 
+// //     console.log("L2 EVENT STARTED");
+// //     var initResult = ZOHO.embeddedApp.init();
+// //     console.log("Init Return", initResult);
+// //     initResult.then(function() {
+// //         console.log("Init Resolved");
+// //     }).catch(function(error) {
+// //         console.error("Init Rejected", error);
+// //     });
+//     ZOHO.embeddedApp.init().then(function() {
 
     
-        console.log("INIT SUCCESS");
+//         console.log("INIT SUCCESS");
  
-        const requestData = {
-            fnName: "get_L2_pending_jobs"
-        };
+//         const requestData = {
+//             fnName: "get_L2_pending_jobs"
+//         };
  
-        ZOHO.People.API.invokeStandaloneFunction(requestData)
-            .then(function(response) {
-                console.log("L2 Records:", response);
-            })
-            .catch(function(error) {
-                console.error("Function Error:", error);
-            });
+//         ZOHO.People.API.invokeStandaloneFunction(requestData)
+//             .then(function(response) {
+//                 console.log("L2 Records:", response);
+//             })
+//             .catch(function(error) {
+//                 console.error("Function Error:", error);
+//             });
  
-    }).catch(function(error) {
-        console.error("SDK Initialization Error:", error);
-    });
+//     }).catch(function(error) {
+//         console.error("SDK Initialization Error:", error);
+//     });
  
-})();
+// })();
  
  
  

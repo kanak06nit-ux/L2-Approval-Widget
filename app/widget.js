@@ -715,36 +715,36 @@ function renderJobDetail(jobId) {
 renderDashboard();
 console.log("L2 Function Test");
 console.log("sdk check", typeof ZOHO, typeof ZOHO?.embeddedApp);
-(function() {
+// (function() {
  
-    console.log("L2 EVENT STARTED");
-    var initResult = ZOHO.embeddedApp.init();
-    console.log("Init Return", initResult);
-    initResult.then(function() {
-        console.log("Init Resolved");
-    }).catch(function(error) {
-        console.error("Init Rejected", error);
-    });
-    // ZOHO.embeddedApp.init().then(function() {
+//     console.log("L2 EVENT STARTED");
+//     var initResult = ZOHO.embeddedApp.init();
+//     console.log("Init Return", initResult);
+//     initResult.then(function() {
+//         console.log("Init Resolved");
+//     }).catch(function(error) {
+//         console.error("Init Rejected", error);
+//     });
+    ZOHO.embeddedApp.init().then(function() {
 
     
-        // console.log("INIT SUCCESS");
+        console.log("INIT SUCCESS");
  
-        // const requestData = {
-        //     fnName: "get_L2_pending_jobs"
-        // };
+        const requestData = {
+            fnName: "get_L2_pending_jobs"
+        };
  
-        // ZOHO.People.API.invokeStandaloneFunction(requestData)
-        //     .then(function(response) {
-        //         console.log("L2 Records:", response);
-        //     })
-        //     .catch(function(error) {
-        //         console.error("Function Error:", error);
-        //     });
+        ZOHO.People.API.invokeStandaloneFunction(requestData)
+            .then(function(response) {
+                console.log("L2 Records:", response);
+            })
+            .catch(function(error) {
+                console.error("Function Error:", error);
+            });
  
-    // }).catch(function(error) {
-    //     console.error("SDK Initialization Error:", error);
-    // });
+    }).catch(function(error) {
+        console.error("SDK Initialization Error:", error);
+    });
  
 })();
  

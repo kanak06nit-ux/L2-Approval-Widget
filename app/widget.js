@@ -662,7 +662,7 @@ function renderJobDetail(jobId) {
                 <p id="noteError" class="note-error">
                     Please enter a manager note before sending back.
 </p>
-<div class="decision-actions"><button class="approve-button" id="approveBtn" type="button">Approve</button><button class="send-back-button" id="sendBackBtn" type="button">Send Back</button></div>
+// <div class="decision-actions"><button class="approve-button" id="approveBtn" type="button">Approve</button><button class="send-back-button" id="sendBackBtn" type="button">Send Back</button></div>
  
 
 

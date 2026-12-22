@@ -489,3 +489,202 @@ tr:hover {
         flex-direction: column;
     }
 }
+
+
+/* ------------------------------------
+   RUN PAYROLL MODAL
+------------------------------------ */
+
+.payroll-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(20, 30, 45, 0.48);
+    backdrop-filter: blur(3px);
+}
+
+.payroll-modal {
+    width: 100%;
+    max-width: 780px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.20);
+    overflow: hidden;
+    animation: payrollModalAppear 0.2s ease-out;
+}
+
+@keyframes payrollModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.payroll-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 23px 26px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.payroll-modal-header h2 {
+    margin: 0 0 7px;
+    font-size: 20px;
+    color: #263b59;
+}
+
+.payroll-modal-header p {
+    margin: 0;
+    color: #7a8491;
+    font-size: 12px;
+}
+
+.modal-close-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 7px;
+    background: #f2f4f7;
+    color: #475467;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.modal-close-btn:hover {
+    background: #e8edf3;
+}
+
+.payroll-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+    padding: 27px 26px;
+}
+
+.payroll-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.payroll-form-field label {
+    color: #555f6d;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.payroll-form-field input,
+.payroll-form-field select,
+.payroll-form-field textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #263445;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.payroll-form-field input:focus,
+.payroll-form-field select:focus,
+.payroll-form-field textarea:focus {
+    border-color: #6486bd;
+    box-shadow: 0 0 0 3px rgba(100, 134, 189, 0.12);
+}
+
+.payroll-form-field textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.payroll-form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.required {
+    color: #dc3545;
+}
+
+.payroll-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 17px 26px;
+    border-top: 1px solid #edf0f3;
+    background: #fafbfc;
+}
+
+.modal-cancel-btn,
+.modal-submit-btn {
+    min-height: 40px;
+    padding: 10px 19px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-cancel-btn {
+    border: 1px solid #dce1e8;
+    background: #ffffff;
+    color: #475467;
+}
+
+.modal-submit-btn {
+    border: 1px solid #202124;
+    background: #202124;
+    color: #ffffff;
+}
+
+.modal-cancel-btn:hover {
+    background: #f0f2f5;
+}
+
+.modal-submit-btn:hover {
+    background: #3c4043;
+}
+
+@media (max-width: 600px) {
+    .payroll-modal-overlay {
+        padding: 12px;
+    }
+
+    .payroll-modal-header,
+    .payroll-form-grid {
+        padding: 19px;
+    }
+
+    .payroll-form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .payroll-form-field.full-width {
+        grid-column: auto;
+    }
+
+    .payroll-modal-footer {
+        padding: 15px 19px;
+    }
+
+    .modal-cancel-btn,
+    .modal-submit-btn {
+        flex: 1;
+    }
+}

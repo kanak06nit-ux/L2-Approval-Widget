@@ -104,6 +104,197 @@ function getPendingJobs(month) {
     );
 }
 
+
+// ------------------------------------
+// RUN PAYROLL POPUP
+// ------------------------------------
+
+function openPayrollModal() {
+
+    const pendingJobs = getPendingJobs(selectedMonth);
+
+    if (!pendingJobs.length) {
+        alert("No Pending L2 jobs available for this work month.");
+        return;
+    }
+
+    // Get unique employees with Pending L2 jobs
+    const employeeNames = [
+        ...new Set(pendingJobs.map(job => job.employee))
+    ];
+
+    const firstDay = `${selectedMonth}-01`;
+
+    const employeeOptions = employeeNames.map(name => `
+        <option value="${name}">${name}</option>
+    `).join("");
+
+    // Remove an existing modal, if any
+    closePayrollModal();
+
+    const modalHTML = `
+        <div class="payroll-modal-overlay" id="payrollModalOverlay">
+
+            <div class="payroll-modal" role="dialog"
+                 aria-modal="true" aria-labelledby="payrollModalTitle">
+
+                <div class="payroll-modal-header">
+                    <div>
+                        <h2 id="payrollModalTitle">Payroll Action Details</h2>
+                        <p>Review the employee and payroll period before proceeding.</p>
+                    </div>
+
+                    <button type="button"
+                            class="modal-close-btn"
+                            id="closePayrollModal"
+                            aria-label="Close">
+                        &times;
+                    </button>
+                </div>
+
+                <form id="payrollActionForm">
+
+                    <div class="payroll-form-grid">
+
+                        <div class="payroll-form-field">
+                            <label for="payrollEmployee">
+                                Employee <span class="required">*</span>
+                            </label>
+
+                            <select id="payrollEmployee" required>
+                                <option value="">Select Employee</option>
+                                ${employeeOptions}
+                            </select>
+                        </div>
+
+                        <div class="payroll-form-field">
+                            <label for="payrollWorkMonth">
+                                Work Month <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="date"
+                                id="payrollWorkMonth"
+                                value="${firstDay}"
+                                required
+                            >
+                        </div>
+
+                        <div class="payroll-form-field">
+                            <label for="payrollMonth">
+                                Payroll Month <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="date"
+                                id="payrollMonth"
+                                value="${firstDay}"
+                                required
+                            >
+                        </div>
+
+                        <div class="payroll-form-field">
+                            <label for="payrollAction">
+                                Action <span class="required">*</span>
+                            </label>
+
+                            <select id="payrollAction" required>
+                                <option value="">Select Action</option>
+                                <option value="Approve only">Approve only</option>
+                                <option value="Approve and post">Approve and post</option>
+                            </select>
+                        </div>
+
+                        <div class="payroll-form-field full-width">
+                            <label for="payrollNote">Payroll Note</label>
+
+                            <textarea
+                                id="payrollNote"
+                                rows="3"
+                                placeholder="Enter any additional notes..."
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="payroll-modal-footer">
+                        <button type="button"
+                                class="modal-cancel-btn"
+                                id="cancelPayrollModal">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                                class="modal-submit-btn">
+                            Submit Payroll Action
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    `;
+
+    document.body.insertAdjacentHTML("beforeend", modalHTML);
+
+    // Close buttons
+    document.getElementById("closePayrollModal")
+        .addEventListener("click", closePayrollModal);
+
+    document.getElementById("cancelPayrollModal")
+        .addEventListener("click", closePayrollModal);
+
+    // Close when clicking outside the popup
+    document.getElementById("payrollModalOverlay")
+        .addEventListener("click", function(event) {
+            if (event.target === this) {
+                closePayrollModal();
+            }
+        });
+
+    // Form submission
+    document.getElementById("payrollActionForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const employee = document.getElementById("payrollEmployee").value;
+            const workMonth = document.getElementById("payrollWorkMonth").value;
+            const payrollMonth = document.getElementById("payrollMonth").value;
+            const action = document.getElementById("payrollAction").value;
+            const note = document.getElementById("payrollNote").value.trim();
+
+            if (!employee || !workMonth || !payrollMonth || !action) {
+                alert("Please complete all required fields.");
+                return;
+            }
+
+            const payrollActionData = {
+                employee: employee,
+                workMonth: workMonth,
+                payrollMonth: payrollMonth,
+                action: action,
+                note: note
+            };
+
+            console.log("Payroll Action Form Data:", payrollActionData);
+
+            // Backend record creation will be connected here.
+            alert("Payroll Action form validated successfully. Backend submission is not connected yet.");
+
+        });
+}
+
+function closePayrollModal() {
+    const modal = document.getElementById("payrollModalOverlay");
+
+    if (modal) {
+        modal.remove();
+    }
+}
+
+
 // ------------------------------------
 // 1. EMPLOYEE-WISE SUMMARY REPORT
 // ------------------------------------
@@ -274,21 +465,7 @@ function renderDashboard() {
         renderDashboard();
     });
     document.getElementById("runPayrollBtn").addEventListener("click", function() {
- 
-    const pendingJobs = getPendingJobs(selectedMonth);
- 
-    if (!pendingJobs.length) {
-        alert("No Pending L2 jobs available for this month.");
-        return;
-    }
- 
-    alert(
-        "Payroll run initiated for " +
-        selectedMonth +
-        " (" + pendingJobs.length + " pending jobs).\n\n" +
-        "Demo only: Actual payroll has not been generated."
-    );
- 
+    openPayrollModal();
 });
 
     // Employee filter
